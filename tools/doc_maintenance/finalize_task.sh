@@ -57,7 +57,7 @@ usage() {
   - `--session-mode` 和 `--iteration-mode` 分别控制“会话建议”和“迭代记录建议”，两者彼此独立
   - 默认会在收尾末尾输出固定三段：`文档维护`、`Git 提交建议`、`会话建议`
   - 如果本轮明确落地某个方案，传 --plan-doc / --plan-status / --plan-note，脚本会先规范更新 `## 完成情况`
-  - 如果 `Git 提交建议` 为“适合提交”，还会固定追加一条 `提交确认` 提示，提醒可直接回复 `1（提交并推送） / 2（只提交） / 确认 / 提交 / 直接提交（只提交）`
+  - 如果 `Git 提交建议` 为“适合提交”，还会固定追加一条 `提交确认` 提示，提醒先创建本地提交，展示待推送清单后回复 `1` 才推送
   - 如果适合提交，脚本会默认生成中文 `标题：` 和 `内容：`
   - 完整收尾后会写入 `.git/codex/last_finalize_report.json`，作为最近一次完整收尾状态
   - 收尾完成后，建议立刻执行 `python3 tools/doc_maintenance/update_project_docs.py --doc-root doc check-last-finalize`

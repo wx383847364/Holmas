@@ -1125,7 +1125,7 @@ class UpdateProjectDocsTests(unittest.TestCase):
             self.assertIn("内容：", completed.stdout)
             self.assertIn("- 为收尾流程补固定三段输出", completed.stdout)
             self.assertIn("- 为提交建议补中文标题和内容", completed.stdout)
-            self.assertIn("提交确认：如需我继续执行，请回复 1（提交并推送） / 2（只提交） / 确认 / 提交 / 直接提交（只提交）。", completed.stdout)
+            self.assertIn("提交确认：要求提交后先创建本地 commit；展示待推送清单后，回复 1 才推送。", completed.stdout)
             self.assertIn("会话建议：", completed.stdout)
 
     def test_show_last_finalize_cli_prints_cached_report(self):
@@ -1719,7 +1719,7 @@ class UpdateProjectDocsTests(unittest.TestCase):
             self.assertIn("文档维护：已执行", formatted)
             self.assertIn("Git 提交建议：适合提交", formatted)
             self.assertIn("标题：[23000001] 流程：新会话启动与收尾流程", formatted)
-            self.assertIn("提交确认：如需我继续执行，请回复 1（提交并推送） / 2（只提交） / 确认 / 提交 / 直接提交（只提交）。", formatted)
+            self.assertIn("提交确认：要求提交后先创建本地 commit；展示待推送清单后，回复 1 才推送。", formatted)
             self.assertIn("会话建议：", formatted)
 
     def test_classify_topic_prefers_document_category_for_doc_words(self):

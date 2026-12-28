@@ -20,9 +20,7 @@ python3 tools/doc_maintenance/update_project_docs.py --doc-root doc suggest-curr
 
 3. 只有在这条命令明确提示“边界不清晰 / 无法稳定归类 / 当前目录不在 Git 仓库中”时，才继续人工展开排查。
 
-4. 如果用户随后回复确认词：
-- `1`：提交并推送
-- `2 / 确认 / 提交 / 直接提交`：只提交
+4. 用户明确要求提交时创建本地 commit；展示待推送清单后，单独回复 `1` 才执行推送。
 
 这条快路径的目标固定为：
 
@@ -81,7 +79,7 @@ python3 tools/doc_maintenance/update_project_docs.py --doc-root doc suggest-curr
 
 固定说明：
 
-- 当前没有专门自动提交脚本，`commit / push` 仍由主线程按确认词执行
+- 本地提交和推送由主线程按全局规则经本机共享守卫执行
 - 当前模块最新编号登记在 [commit_module_sequences.json](状态登记/commit_module_sequences.json)
 - `Git 提交建议` 生成时会先尽量 fetch 远端基线，再结合 git history 与本地登记文件重算下一个编号
 - 真正执行 `git commit` 时，`.githooks/commit-msg` 会再次校验标题编号
@@ -151,7 +149,7 @@ Git 提交建议：适合提交
 - xxxx
 - xxxx
 ```
-提交确认：如需我继续执行，请回复 1（提交并推送） / 2（只提交） / 确认 / 提交 / 直接提交（只提交）。
+提交确认：要求提交后先创建本地 commit；展示待推送清单后，回复 1 才推送。
 ````
 
 如果当前改动仍混有多条主线、验证没跑完、审查没完成，或只是事务性协助，就写：
@@ -262,7 +260,7 @@ Merge remote-tracking branch 'origin/main'
 确认词固定映射为：
 
 - `1`
-  - 表示：提交并推送
+  - 表示：推送已展示且仍有效的提交清单
 - `2`
   - 表示：只提交
 - `确认`
@@ -280,7 +278,7 @@ Merge remote-tracking branch 'origin/main'
 
 2. `提交并推送`
 - 先按同样方式执行本地 `git commit`
-- 再推送当前分支的上游远端
+- 展示当前分支的上游远端、目标分支和待推送提交范围，收到单独 `1` 后再推送
 
 默认不写死：
 

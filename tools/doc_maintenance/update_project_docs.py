@@ -28,7 +28,7 @@ DEFAULT_PLACEHOLDERS = {
 SESSION_BOOTSTRAP_DOC = "协作与执行/Codex新会话必读.md"
 TASK_WRAPUP_DOC = "协作与执行/任务完成后自动维护文档.md"
 GIT_COMMIT_RULE_DOC = "协作与执行/Git 提交建议与确认规则.md"
-SUITABLE_COMMIT_CONFIRMATION = "提交确认：如需我继续执行，请回复 1（提交并推送） / 2（只提交） / 确认 / 提交 / 直接提交（只提交）。"
+SUITABLE_COMMIT_CONFIRMATION = "提交确认：要求提交后先创建本地 commit；展示待推送清单后，回复 1 才推送。"
 UNSUITABLE_COMMIT_CONFIRMATION = "提交确认：当前不建议直接提交；如需强制提交，请明确说明。"
 LEGACY_LONG_DOCS = {
     f"{LONG_DIR_NAME}/方案与数据/Holmas UI 自动生成系统长期方案.md",
